@@ -266,7 +266,19 @@ function toggleTimer(){
 $('dial').addEventListener('click', toggleTimer);
 $('dial').style.cursor = 'pointer';
   // 원 내부 더블클릭 시 페이지 새로고침
-$('dial').addEventListener('dblclick', e => { e.preventDefault(); location.reload(); });
+// OBS(CEF) 상호작용 창은 dblclick 이벤트가 안 올 수 있어, 클릭 두 번의 간격을 직접 측정
+let lastDialClick = 0;
+$('dial').addEventListener('click', () => {
+  const now = Date.now();
+  if (now - lastDialClick < 500) location.reload();
+  lastDialClick = now;
+});
+$('dial').addEventListener('dblclick', () => location.reload());
+// 보조: 키보드 R 키로도 새로고침 (입력칸 입력 중에는 제외)
+document.addEventListener('keydown', e => {
+  if ((e.key === 'r' || e.key === 'R') && !e.ctrlKey && !e.metaKey && !e.altKey &&
+      !/^(INPUT|TEXTAREA)$/.test(document.activeElement.tagName)) location.reload();
+});
  $('start').addEventListener('click',toggleTimer);
  $('reset').addEventListener('click',()=>{stop();remaining=total=durations[mode];render()});
  $('skip').addEventListener('click',()=>setMode(mode==='focus'?'short':'focus'));
