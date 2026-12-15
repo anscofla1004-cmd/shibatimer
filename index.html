@@ -82,6 +82,30 @@ html.obs-mode .app {
   overflow: hidden;
 }
 
+/* OBS: 영상 위에서도 잘 보이도록 가운데에 불투명 배경 + 큰 시간 글자 */
+html.obs-mode .center{
+  --d: min(100vw, 100vh, 560px);
+  width: 68%; height: 68%; padding: 0; gap: 0;
+  border-radius: 50%;
+  background: rgba(255,253,247,.94);
+  justify-content: center;
+}
+html.obs-mode .mascot-button{width: 58%; max-height: 52%; margin-top: 4%}
+html.obs-mode .time{
+  margin-top: 2%;
+  font-size: calc(var(--d) * 0.19);
+  line-height: 1;
+  font-weight: 900;
+  color: #3f3a32;
+  text-shadow: none;
+}
+html.obs-mode .dial .arc{stroke-width: 48; stroke:#9fe0a0; filter: drop-shadow(0 0 3px rgba(0,0,0,.45))}
+html.obs-mode .dial[data-mode="short"] .arc{stroke:#8fd8e6}
+html.obs-mode .dial[data-mode="long"] .arc{stroke:#d3bdf5}
+html.obs-mode .dial .track{stroke-width: 48; stroke: rgba(40,36,30,.62)}
+html.obs-mode .center{background: rgba(40,36,30,.88)}
+html.obs-mode .time{color:#fff8e8; text-shadow: 0 2px 6px rgba(0,0,0,.5)}
+
 /* 타이머 외의 메뉴와 설정 숨기기 */
 html.obs-mode .app > :not(.dial) {
   display: none !important;
